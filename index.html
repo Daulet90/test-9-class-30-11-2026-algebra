@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест: Арифметикалық және геометриялық прогрессиялар — 9Ә</title>
+<style>
+  :root{
+    --ink:#1f2937; --muted:#6b7280; --line:#d6d9de; --bg:#f6f6f3;
+    --paper:#ffffff; --accent:#1e3a5f; --accent-soft:#e8edf3; --warn:#8a2a1f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Times New Roman",Georgia,serif;font-size:18px;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 16px}
+  .card{background:var(--paper);border:1px solid var(--line);padding:32px 36px}
+  h1{font-size:24px;margin:0 0 6px;font-weight:bold;color:var(--accent)}
+  h2{font-size:20px;margin:0 0 16px;font-weight:normal}
+  .meta{color:var(--muted);font-size:16px;margin:2px 0}
+  hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+  label{display:block;font-size:16px;margin:14px 0 6px}
+  input[type=text],select,input.num{width:100%;padding:10px 12px;font-size:17px;
+       font-family:inherit;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  .row{display:flex;gap:16px}
+  .row>div{flex:1}
+  .btn{display:inline-block;margin-top:24px;padding:11px 30px;font-size:17px;
+       font-family:inherit;background:var(--accent);color:#fff;border:1px solid var(--accent);cursor:pointer}
+  .btn:disabled{background:#c5cad1;border-color:#c5cad1;cursor:not-allowed}
+  .rules{font-size:15px;color:var(--muted);margin-top:18px;padding-left:18px}
+  .rules li{margin:3px 0}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--muted);margin-bottom:6px}
+  .timer{font-variant-numeric:tabular-nums;font-size:17px;color:var(--ink);border:1px solid var(--line);padding:3px 10px}
+  .timer.low{color:var(--warn);border-color:var(--warn)}
+  .progress{height:3px;background:var(--line);margin-bottom:24px}
+  .progress>div{height:3px;background:var(--accent);width:0}
+  .qnum{font-size:15px;color:var(--muted);margin-bottom:6px}
+  .qtext{font-size:19px;margin-bottom:20px}
+  .opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:11px 14px;margin:8px 0;cursor:pointer;background:#fff}
+  .opt:hover{background:#fafafa}
+  .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .opt .lt{font-weight:bold;width:22px;color:var(--accent)}
+  .opt input{display:none}
+  .hint{font-size:14px;color:var(--muted);margin-top:6px}
+  .actions{text-align:right}
+  .res-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:17px}
+  .res-table td{border-bottom:1px solid var(--line);padding:8px 4px}
+  .res-table td:last-child{text-align:right;font-weight:bold}
+  .score{font-size:40px;color:var(--accent);margin:8px 0}
+  .status{font-size:15px;color:var(--muted);margin-top:14px}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:10}
+  .modal{background:#fff;max-width:460px;margin:16px;padding:26px 28px;border-top:4px solid var(--warn)}
+  .modal h3{margin:0 0 10px;color:var(--warn);font-size:20px}
+  .modal p{margin:6px 0;font-size:16px}
+  sub,sup{font-size:70%}
+  .hidden{display:none}
+  .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+  @media(max-width:560px){.card{padding:22px 18px}.row{flex-direction:column;gap:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- БАСТАПҚЫ ТЕРЕЗЕ -->
+  <div class="card" id="start">
+    <h1>Тест: Арифметикалық және геометриялық прогрессиялар</h1>
+    <p class="meta">Пән: Алгебра · 9-сынып</p>
+    <p class="meta">Оқу мақсаттары: 9.2.3.5, 9.2.3.6</p>
+    <p class="meta">Математика пәнінің мұғалімі – Кунгозин Даулет Багдашұлы</p>
+    <hr>
+    <label for="fio">Тегі, аты</label>
+    <input type="text" id="fio" placeholder="Введите ФИ" autocomplete="off">
+    <div class="row">
+      <div>
+        <label for="cls">Сынып</label>
+        <select id="cls">
+          <option value="">— таңдаңыз —</option>
+          <option value="9Ә">9Ә</option>
+        </select>
+      </div>
+      <div>
+        <label for="var">Нұсқа</label>
+        <select id="var">
+          <option value="">— таңдаңыз —</option>
+          <option value="1">1-нұсқа</option>
+          <option value="2">2-нұсқа</option>
+        </select>
+      </div>
+    </div>
+    <ul class="rules">
+      <li>Тест 10 тапсырмадан тұрады, әр тапсырма – 1 балл (барлығы 10 балл).</li>
+      <li>Әр тапсырмаға 3 минут беріледі. Уақыт біткенде келесі тапсырмаға автоматты түрде өтеді.</li>
+      <li>Алдыңғы тапсырмаға қайта оралуға болмайды.</li>
+      <li>Тест кезінде қойындыдан шықсаңыз немесе оны жиып қойсаңыз, баға 1 баллға төмендетіледі.</li>
+    </ul>
+    <button class="btn" id="btnStart" disabled>Келесі</button>
+  </div>
+
+  <!-- СҰРАҚ БЕТІ -->
+  <div class="card hidden" id="quiz">
+    <div class="top">
+      <span id="who"></span>
+      <span class="timer" id="timer">03:00</span>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="answers"></div>
+    <div class="actions"><button class="btn" id="btnNext">Келесі</button></div>
+  </div>
+
+  <!-- НӘТИЖЕ -->
+  <div class="card hidden" id="result">
+    <h1>Тест аяқталды</h1>
+    <p class="meta" id="resWho"></p>
+    <div class="score" id="resScore"></div>
+    <table class="res-table">
+      <tr><td>Дұрыс жауаптар саны</td><td id="resRaw"></td></tr>
+      <tr><td>Қойындыдан шығу саны</td><td id="resSwitch"></td></tr>
+      <tr><td>Айыппұл</td><td id="resPen"></td></tr>
+      <tr><td>Қорытынды балл</td><td id="resFinal"></td></tr>
+    </table>
+    <div class="status" id="sendStatus">Нәтиже жіберілуде…</div>
+  </div>
+
+  <div class="foot">Алгебра · 9Ә · Кунгозин Д. Б.</div>
+</div>
+
+<!-- ЕСКЕРТУ -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3>Ескерту!</h3>
+    <p>Сіз тест кезінде қойындыдан шықтыңыз (шығу саны: <b id="mCount">0</b>).</p>
+    <p>Қойындыны жиып қойған немесе басқа бетке өткен жағдайда <b>баға 1 баллға төмендетіледі</b>.</p>
+    <p>Тест жалғасады. Уақыт тоқтамайды.</p>
+    <button class="btn" id="mOk">Түсіндім, жалғастыру</button>
+  </div>
+</div>
+
+<script>
+/* ==== БАПТАУ ==== */
+// Apps Script веб-қосымшасының URL-ын осында қойыңыз:
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxnqslfr44UPu4XckwazNYoXL1uBdOUS7c2-cGzOXZ_lPsq6xFKaW5zEBEg_MvBWTqYGQ/exec';
+const TIME_PER_Q = 180;      // 3 минут
+const PENALTY = 1;           // қойындыдан шыққаны үшін айыппұл (бір рет)
+
+/* ==== СҰРАҚТАР ====
+   type: 'mc' – бір дұрыс жауап (бірінші нұсқа – дұрыс, экранда араластырылады)
+   type: 'num' – сандық жауап */
+const TESTS = {
+  1: [
+    {type:'mc', q:'Арифметикалық прогрессияда a<sub>1</sub> = 3, d = 4. Прогрессияның оныншы мүшесін a<sub>10</sub> табыңыз.',
+     o:['39','43','35','40']},
+    {type:'mc', q:'Арифметикалық прогрессияда a<sub>1</sub> = 5, d = 3. Алғашқы сегіз мүшесінің қосындысын S<sub>8</sub> табыңыз.',
+     o:['124','116','132','62']},
+    {type:'mc', q:'Арифметикалық прогрессияда a<sub>4</sub> = 11, a<sub>6</sub> = 19. Сипаттамалық қасиетті пайдаланып, a<sub>5</sub> мүшесін табыңыз.',
+     o:['15','14','30','16']},
+    {type:'mc', q:'Арифметикалық прогрессияда a<sub>1</sub> = 20, a<sub>5</sub> = 8. Прогрессияның айырмасын d табыңыз.',
+     o:['−3','3','−4','−2,4']},
+    {type:'mc', q:'Геометриялық прогрессияда b<sub>1</sub> = 2, q = 3. Прогрессияның бесінші мүшесін b<sub>5</sub> табыңыз.',
+     o:['162','486','54','30']},
+    {type:'mc', q:'Геометриялық прогрессияда b<sub>1</sub> = 3, q = 2. Алғашқы алты мүшесінің қосындысын S<sub>6</sub> табыңыз.',
+     o:['189','192','93','381']},
+    {type:'mc', q:'Мүшелері оң сандар болатын геометриялық прогрессияда b<sub>3</sub> = 4, b<sub>5</sub> = 16. Сипаттамалық қасиетті пайдаланып, b<sub>4</sub> мүшесін табыңыз.',
+     o:['8','10','12','64']},
+    {type:'mc', q:'Геометриялық прогрессияда b<sub>2</sub> = 6, b<sub>4</sub> = 54 және q &gt; 0. Прогрессияның еселігін q табыңыз.',
+     o:['3','9','2','4,5']},
+    {type:'num', q:'Арифметикалық прогрессия берілген: 7; 11; 15; … Оның алғашқы он мүшесінің қосындысын табыңыз.',
+     a:250},
+    {type:'num', q:'Геометриялық прогрессия берілген: 81; 27; 9; … Оның алғашқы бес мүшесінің қосындысын табыңыз.',
+     a:121}
+  ],
+  2: [
+    {type:'mc', q:'Арифметикалық прогрессияда a<sub>1</sub> = 4, d = 5. Прогрессияның он екінші мүшесін a<sub>12</sub> табыңыз.',
+     o:['59','64','54','60']},
+    {type:'mc', q:'Арифметикалық прогрессияда a<sub>1</sub> = 2, d = 4. Алғашқы он мүшесінің қосындысын S<sub>10</sub> табыңыз.',
+     o:['200','180','220','100']},
+    {type:'mc', q:'Арифметикалық прогрессияда a<sub>6</sub> = 13, a<sub>8</sub> = 25. Сипаттамалық қасиетті пайдаланып, a<sub>7</sub> мүшесін табыңыз.',
+     o:['19','18','38','12']},
+    {type:'mc', q:'Арифметикалық прогрессияда a<sub>1</sub> = 7, a<sub>6</sub> = 32. Прогрессияның айырмасын d табыңыз.',
+     o:['5','−5','6','4']},
+    {type:'mc', q:'Геометриялық прогрессияда b<sub>1</sub> = 5, q = 2. Прогрессияның алтыншы мүшесін b<sub>6</sub> табыңыз.',
+     o:['160','320','80','60']},
+    {type:'mc', q:'Геометриялық прогрессияда b<sub>1</sub> = 4, q = 3. Алғашқы төрт мүшесінің қосындысын S<sub>4</sub> табыңыз.',
+     o:['160','120','484','108']},
+    {type:'mc', q:'Мүшелері оң сандар болатын геометриялық прогрессияда b<sub>4</sub> = 3, b<sub>6</sub> = 27. Сипаттамалық қасиетті пайдаланып, b<sub>5</sub> мүшесін табыңыз.',
+     o:['9','15','81','12']},
+    {type:'mc', q:'Геометриялық прогрессияда b<sub>3</sub> = 12, b<sub>5</sub> = 48 және q &gt; 0. Прогрессияның еселігін q табыңыз.',
+     o:['2','4','3','36']},
+    {type:'num', q:'Арифметикалық прогрессия берілген: 3; 8; 13; … Оның алғашқы он екі мүшесінің қосындысын табыңыз.',
+     a:366},
+    {type:'num', q:'Геометриялық прогрессия берілген: 64; 32; 16; … Оның алғашқы алты мүшесінің қосындысын табыңыз.',
+     a:126}
+  ]
+};
+
+/* ==== КҮЙ ==== */
+let qs=[], cur=0, answers=[], timeLeft=TIME_PER_Q, tick=null;
+let running=false, switches=0, student={};
+const $=id=>document.getElementById(id);
+const LETTERS=['A','B','C','D'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ==== БАСТАУ ==== */
+function checkStart(){
+  $('btnStart').disabled = !($('fio').value.trim().length>=3 && $('cls').value && $('var').value);
+}
+['fio','cls','var'].forEach(id=>{$(id).addEventListener('input',checkStart);$(id).addEventListener('change',checkStart);});
+
+$('btnStart').onclick=()=>{
+  student={fio:$('fio').value.trim().replace(/\s+/g,' '), cls:$('cls').value, variant:$('var').value};
+  qs=TESTS[student.variant].map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.o.map((t,i)=>({t,ok:i===0})));
+      return {...q, opts};
+    }
+    return {...q};
+  });
+  answers=new Array(qs.length).fill(null);
+  cur=0; switches=0; running=true;
+  $('who').textContent=student.fio+' · '+student.cls+' · '+student.variant+'-нұсқа';
+  $('start').classList.add('hidden');
+  $('quiz').classList.remove('hidden');
+  showQ();
+};
+
+/* ==== СҰРАҚТЫ КӨРСЕТУ ==== */
+function showQ(){
+  const q=qs[cur];
+  $('qnum').textContent='Тапсырма '+(cur+1)+' / '+qs.length+(q.type==='num'?' · жауабын сан түрінде енгізіңіз':' · бір дұрыс жауапты таңдаңыз');
+  $('qtext').innerHTML=q.q;
+  $('bar').style.width=(cur/qs.length*100)+'%';
+  const box=$('answers'); box.innerHTML='';
+  if(q.type==='mc'){
+    q.opts.forEach((o,i)=>{
+      const el=document.createElement('label');
+      el.className='opt';
+      el.innerHTML='<input type="radio" name="a" value="'+i+'"><span class="lt">'+LETTERS[i]+')</span><span>'+o.t+'</span>';
+      el.onclick=()=>{
+        box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+        el.classList.add('sel'); answers[cur]=i;
+      };
+      box.appendChild(el);
+    });
+  }else{
+    const inp=document.createElement('input');
+    inp.className='num'; inp.type='text'; inp.inputMode='decimal'; inp.autocomplete='off';
+    inp.placeholder='Жауап';
+    inp.oninput=()=>{inp.value=inp.value.replace(/[^0-9,.\-−]/g,''); answers[cur]=inp.value.trim()||null;};
+    box.appendChild(inp);
+    const h=document.createElement('div'); h.className='hint';
+    h.textContent='Тек санды енгізіңіз (бөлшек бөлігі үтір немесе нүкте арқылы).';
+    box.appendChild(h);
+    setTimeout(()=>inp.focus(),50);
+  }
+  $('btnNext').textContent = cur===qs.length-1 ? 'Аяқтау' : 'Келесі';
+  startTimer();
+}
+
+/* ==== ТАЙМЕР ==== */
+function startTimer(){
+  clearInterval(tick); timeLeft=TIME_PER_Q; drawTimer();
+  tick=setInterval(()=>{timeLeft--; drawTimer(); if(timeLeft<=0){clearInterval(tick); next();}},1000);
+}
+function drawTimer(){
+  const m=Math.floor(timeLeft/60), s=timeLeft%60;
+  $('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  $('timer').classList.toggle('low',timeLeft<=30);
+}
+
+$('btnNext').onclick=()=>next();
+function next(){
+  if(!running) return;
+  clearInterval(tick);
+  cur++;
+  if(cur<qs.length) showQ(); else finish();
+}
+
+/* ==== ҚОЙЫНДЫНЫ БАҚЫЛАУ ==== */
+document.addEventListener('visibilitychange',()=>{
+  if(!running) return;
+  if(document.hidden){ switches++; }
+  else{ $('mCount').textContent=switches; $('modal').style.display='flex'; }
+});
+$('mOk').onclick=()=>{$('modal').style.display='none';};
+
+/* ==== ТЕКСЕРУ ==== */
+function toNum(v){ if(v==null) return NaN; return parseFloat(String(v).replace(',','.').replace('−','-')); }
+function isCorrect(q,a){
+  if(a==null) return false;
+  if(q.type==='mc') return q.opts[a].ok;
+  return Math.abs(toNum(a)-q.a)<1e-6;
+}
+
+function finish(){
+  running=false; clearInterval(tick);
+  $('modal').style.display='none';
+  let raw=0; const detail=[];
+  qs.forEach((q,i)=>{
+    const ok=isCorrect(q,answers[i]); if(ok) raw++;
+    let given='—';
+    if(answers[i]!=null) given = q.type==='mc' ? q.opts[answers[i]].t : answers[i];
+    detail.push((i+1)+': '+given+(ok?' ✓':' ✗'));
+  });
+  const pen = switches>0 ? PENALTY : 0;
+  const final = Math.max(0, raw-pen);
+
+  $('quiz').classList.add('hidden');
+  $('result').classList.remove('hidden');
+  $('resWho').textContent=student.fio+' · '+student.cls+' · '+student.variant+'-нұсқа';
+  $('resScore').textContent=final+' / 10';
+  $('resRaw').textContent=raw+' / 10';
+  $('resSwitch').textContent=switches;
+  $('resPen').textContent=pen?('−'+pen):'0';
+  $('resFinal').textContent=final+' / 10';
+
+  const payload={
+    fio:student.fio, cls:student.cls, variant:student.variant,
+    raw:raw, score:final, max:10,
+    switched: switches>0 ? 'Иә' : 'Жоқ', switches:switches, penalty:pen,
+    answers: detail.join('; ')
+  };
+  send(payload);
+}
+
+/* ==== ЖІБЕРУ ==== */
+function send(p){
+  if(!SCRIPT_URL || SCRIPT_URL.indexOf('http')!==0){
+    $('sendStatus').textContent='Ескерту: Google Кесте сілтемесі орнатылмаған. Нәтижені мұғалімге көрсетіңіз.';
+    return;
+  }
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)})
+    .then(()=>{$('sendStatus').textContent='Нәтиже мұғалімге жіберілді. Бетті жаба аласыз.';})
+    .catch(()=>{$('sendStatus').textContent='Нәтижені жіберу мүмкін болмады. Интернетті тексеріп, мұғалімге хабарлаңыз.';});
+}
+
+/* Тест кезінде бетті жаңартудан/жабудан сақтандыру */
+window.addEventListener('beforeunload',e=>{ if(running){e.preventDefault(); e.returnValue='';} });
+</script>
+</body>
+</html>
